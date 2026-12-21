@@ -20,7 +20,8 @@ An interactive, luxury digital wedding invitation inspired by **The Living Gold-
 5. **Scroll-Drawn Golden Timeline & Poruwa Heritage Guide** — Interactive guide explaining traditional Sri Lankan Poruwa moments for guests.
 6. **One-Tap Calendar & Venue Actions** — Downloadable `.ics` calendar file, prefilled Google Calendar link, Google Maps directions, and Copy Address.
 7. **Regrets-Only RSVP Composer & Digital Guestbook** — Direct call/WhatsApp buttons, prefilled regrets message composer, and a keepsake blessings wall.
-8. **Ivory Daylight & Candlelight Evening Themes** + **Gentle Web Audio Ambient Chimes** (zero external audio files needed).
+8. **Bilingual Support (English & සිංහල)** — Instant top-right language switcher button (`සිංහල` / `English`) with refined Sinhala serif/sans typography (`Noto Serif Sinhala` & `Noto Sans Sinhala`). Supports `?lang=si` links so you can send Sinhala-default invitations directly on WhatsApp!
+9. **Daylight / Candlelight Evening Themes** + **Gentle Web Audio Ambient Chimes** (zero external audio files needed).
 
 ## How to Run Locally
 

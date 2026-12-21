@@ -202,6 +202,75 @@ button {
   box-shadow: 0 8px 20px -10px var(--gold-glow);
 }
 
+/* Prominent yet refined Language Switcher Pill */
+.lang-pill {
+  border-color: var(--gold-border);
+  background: var(--bg-card);
+  color: var(--gold-deep);
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+.lang-pill:hover {
+  background: linear-gradient(135deg, rgba(168, 123, 57, 0.14), rgba(207, 168, 95, 0.08));
+}
+
+.lang-label {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-family: "Noto Sans Sinhala", var(--font-sans);
+  font-size: 0.78rem;
+}
+
+/* Sinhala Typography Refinements */
+html[lang="si"] {
+  --font-script: "Noto Serif Sinhala", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Noto Serif Sinhala", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Sinhala", "Plus Jakarta Sans", sans-serif;
+}
+
+html[lang="si"] .couple-name {
+  font-size: clamp(2.15rem, 5.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+html[lang="si"] .envelope-couple {
+  font-size: clamp(2.15rem, 6.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+html[lang="si"] .chapter-eyebrow,
+html[lang="si"] .envelope-eyebrow,
+html[lang="si"] .envelope-small-cap,
+html[lang="si"] .nav-links a,
+html[lang="si"] .count-unit,
+html[lang="si"] .tl-time,
+html[lang="si"] .btn-gold,
+html[lang="si"] .btn-outline,
+html[lang="si"] .toggle-chip,
+html[lang="si"] .wax-prompt,
+html[lang="si"] .recipient-prefix,
+html[lang="si"] .caption-sub,
+html[lang="si"] .tip-badge,
+html[lang="si"] .contact-role,
+html[lang="si"] .modal-form label,
+html[lang="si"] .footer-footnote {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+html[lang="si"] .section-title {
+  line-height: 1.32;
+}
+
+html[lang="si"] .date-pillars {
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+}
+
 #soundToggleBtn[aria-pressed="true"] .sound-mute-line {
   display: none;
 }
@@ -554,7 +623,7 @@ html[data-theme="evening"] .icon-moon {
   gap: 22px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-right: 120px;
+  padding-right: 210px;
 }
 
 .nav-links::-webkit-scrollbar {
@@ -1778,7 +1847,7 @@ html[data-theme="evening"] .icon-moon {
   }
 
   .nav-links {
-    padding-right: 78px;
+    padding-right: 170px;
     gap: 14px;
   }
 

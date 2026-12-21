@@ -6,13 +6,18 @@
   "use strict";
 
   const CFG = window.WEDDING_CONFIG;
+  const I18N = window.WEDDING_I18N || {};
   if (!CFG) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const STORAGE_KEYS = {
     theme: "pa_wedding_theme",
+    lang: "pa_wedding_lang",
     blessings: "pa_wedding_blessings_v1",
   };
+
+  let currentLang = "en";
+  const t = (key) => (I18N[currentLang] && I18N[currentLang][key] !== undefined ? I18N[currentLang][key] : key);
 
   /* -------------------------------------------------------------------
      Helpers
@@ -30,29 +35,95 @@
     toastTimer = window.setTimeout(() => el.classList.remove("is-visible"), 2800);
   }
 
-  function formatGuestFromQuery() {
+  function getCustomGuestFromQuery() {
     const params = new URLSearchParams(window.location.search);
     const raw = params.get("guest") || params.get("to") || "";
-    const cleaned = raw.trim().replace(/\s+/g, " ").slice(0, 80);
-    return cleaned || CFG.defaultGuestLabel;
+    return raw.trim().replace(/\s+/g, " ").slice(0, 80);
   }
 
   /* -------------------------------------------------------------------
      Personalize Guest Names
      ------------------------------------------------------------------- */
   function initGuestPersonalization() {
-    const guestName = formatGuestFromQuery();
+    const customGuest = getCustomGuestFromQuery();
     const envName = $("#envelopeGuestName");
     const cardName = $("#cardGuestName");
     const regretInput = $("#regretGuestName");
     const blessingAuthor = $("#blessingAuthor");
 
-    if (envName) envName.textContent = guestName;
-    if (cardName) cardName.textContent = guestName;
-    if (guestName !== CFG.defaultGuestLabel) {
-      if (regretInput) regretInput.value = guestName;
-      if (blessingAuthor) blessingAuthor.value = guestName;
+    if (envName) envName.textContent = customGuest || t("defaultGuestLabel");
+    if (cardName) cardName.textContent = customGuest || t("defaultCardGuest");
+    if (customGuest) {
+      if (regretInput && !regretInput.value) regretInput.value = customGuest;
+      if (blessingAuthor && !blessingAuthor.value) blessingAuthor.value = customGuest;
     }
+  }
+
+  /* -------------------------------------------------------------------
+     Bilingual Language Switcher (English / සිංහල)
+     ------------------------------------------------------------------- */
+  function detectInitialLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get("lang") || "").toLowerCase();
+    if (qLang === "si" || qLang === "en") return qLang;
+    const saved = localStorage.getItem(STORAGE_KEYS.lang);
+    if (saved === "si" || saved === "en") return saved;
+    return "en";
+  }
+
+  function applyLanguage(lang, announce = false) {
+    currentLang = I18N[lang] ? lang : "en";
+    document.documentElement.setAttribute("lang", currentLang);
+    document.title = t("pageTitle");
+
+    const langLabel = $("#langLabel");
+    const langBtn = $("#langToggleBtn");
+    if (langLabel) langLabel.textContent = t("switchLangBtn");
+    if (langBtn) langBtn.setAttribute("aria-label", t("switchLangAria"));
+
+    $$("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (typeof val === "string") el.textContent = val;
+    });
+
+    $$("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      const val = t(key);
+      if (typeof val === "string") el.innerHTML = val;
+    });
+
+    $$("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      const val = t(key);
+      if (typeof val === "string") el.setAttribute("placeholder", val);
+    });
+
+    // Update theme label for active language
+    updateThemeLabel();
+
+    // Update dynamic sections
+    initGuestPersonalization();
+    renderDynamicContent();
+    updateCountdown();
+    renderBlessings();
+    updateStudioUrl();
+
+    if (announce) {
+      showToast(t("langSwitchedToast"));
+    }
+  }
+
+  function initLanguageSwitcher() {
+    currentLang = detectInitialLanguage();
+    const studioLang = $("#studioLang");
+    if (studioLang) studioLang.value = currentLang;
+
+    $("#langToggleBtn")?.addEventListener("click", () => {
+      const next = currentLang === "en" ? "si" : "en";
+      localStorage.setItem(STORAGE_KEYS.lang, next);
+      applyLanguage(next, true);
+    });
   }
 
   /* -------------------------------------------------------------------
@@ -219,10 +290,10 @@
         const note = scale[Math.floor(Math.random() * scale.length)];
         playChimeNote(note, 3.6, 0.025);
       }, 2400);
-      showToast("Ambient chimes enabled");
+      showToast(t("soundOnToast"));
     } else {
       window.clearInterval(chimeInterval);
-      showToast("Ambient chimes muted");
+      showToast(t("soundOffToast"));
     }
   }
 
@@ -242,14 +313,14 @@
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem(STORAGE_KEYS.theme, next);
       updateThemeLabel();
-      showToast(next === "evening" ? "Candlelight Evening mode" : "Ivory Daylight mode");
+      showToast(next === "evening" ? t("themeEveningToast") : t("themeDaylightToast"));
     });
   }
 
   function updateThemeLabel() {
     const isEvening = document.documentElement.getAttribute("data-theme") === "evening";
     const label = $("#themeLabel");
-    if (label) label.textContent = isEvening ? "Daylight" : "Evening";
+    if (label) label.textContent = isEvening ? t("themeDaylight") : t("themeEvening");
     const metaTheme = $('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", isEvening ? "#15110d" : "#faf8f4");
   }
@@ -369,7 +440,7 @@
       if (elHours) elHours.textContent = "00";
       if (elMins) elMins.textContent = "00";
       if (elSecs) elSecs.textContent = "00";
-      if (caption) caption.textContent = "The joyous celebration has begun — thank you for being part of it!";
+      if (caption) caption.textContent = t("cdStarted");
       return;
     }
 
@@ -384,8 +455,8 @@
     if (elSecs) elSecs.textContent = String(secs).padStart(2, "0");
 
     if (caption) {
-      const label = countdownTarget === "poruwa" ? "Poruwa Ceremony (10:12 a.m.)" : "Arrival & Welcome (9:30 a.m.)";
-      caption.textContent = `${CFG.schedule.displayDate} • Counting down to ${label} • IST (UTC+5:30)`;
+      caption.textContent =
+        countdownTarget === "poruwa" ? t("cdCaptionPoruwa") : t("cdCaptionArrival");
     }
   }
 
@@ -413,10 +484,16 @@
      Render Timeline, Poruwa Rituals & Venue Metadata
      ------------------------------------------------------------------- */
   function renderDynamicContent() {
+    const events = (I18N[currentLang] && I18N[currentLang].events) || CFG.schedule.events;
+    const rituals = (I18N[currentLang] && I18N[currentLang].poruwaRituals) || CFG.poruwaRituals;
+    const highlights =
+      (I18N[currentLang] && I18N[currentLang].venueHighlights) || CFG.venue.highlights;
+    const guideOpen = $("#poruwaGuide") ? !$("#poruwaGuide").hidden : false;
+
     const tlList = $("#timelineList");
     if (tlList) {
       tlList.innerHTML = "";
-      CFG.schedule.events.forEach((ev) => {
+      events.forEach((ev) => {
         const item = document.createElement("article");
         item.className = `timeline-item${ev.highlight ? " is-highlight" : ""}`;
 
@@ -444,13 +521,13 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "tl-expand-btn";
-          btn.textContent = "Explore Poruwa Traditions";
+          btn.textContent = guideOpen ? t("hidePoruwa") : t("explorePoruwa");
           btn.addEventListener("click", () => {
             const guide = $("#poruwaGuide");
             if (!guide) return;
             const willOpen = guide.hidden;
             guide.hidden = !willOpen;
-            btn.textContent = willOpen ? "Hide Poruwa Traditions" : "Explore Poruwa Traditions";
+            btn.textContent = willOpen ? t("hidePoruwa") : t("explorePoruwa");
             if (willOpen) {
               guide.classList.add("is-visible");
               guide.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -463,17 +540,10 @@
       });
     }
 
-    $("#closePoruwaGuide")?.addEventListener("click", () => {
-      const guide = $("#poruwaGuide");
-      if (guide) guide.hidden = true;
-      const expandBtn = $(".tl-expand-btn");
-      if (expandBtn) expandBtn.textContent = "Explore Poruwa Traditions";
-    });
-
     const ritualsGrid = $("#poruwaRitualsGrid");
     if (ritualsGrid) {
       ritualsGrid.innerHTML = "";
-      CFG.poruwaRituals.forEach((r) => {
+      rituals.forEach((r) => {
         const card = document.createElement("div");
         card.className = "ritual-card";
         const h4 = document.createElement("h4");
@@ -488,7 +558,7 @@
     const metaList = $("#venueMetaList");
     if (metaList) {
       metaList.innerHTML = "";
-      CFG.venue.highlights.forEach((item) => {
+      highlights.forEach((item) => {
         const box = document.createElement("div");
         box.className = "venue-meta-item";
         const dt = document.createElement("dt");
@@ -544,7 +614,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast("Saved calendar file (.ics)");
+      showToast(t("icsSavedToast"));
     });
   }
 
@@ -570,7 +640,7 @@
 
   function initVenueCopy() {
     $("#copyAddressBtn")?.addEventListener("click", () => {
-      copyText(CFG.venue.fullAddress, "Venue address copied");
+      copyText(CFG.venue.fullAddress, t("addressCopiedToast"));
     });
   }
 
@@ -608,7 +678,7 @@
       empty.style.fontFamily = "var(--font-serif)";
       empty.style.fontStyle = "italic";
       empty.style.fontSize = "1.1rem";
-      empty.textContent = "Be the first to pen a golden blessing for Pramodya & Ashan.";
+      empty.textContent = t("blessingEmpty");
       container.appendChild(empty);
       return;
     }
@@ -652,7 +722,7 @@
       renderBlessings();
       if (msgInput) msgInput.value = "";
       triggerGoldBurst(window.innerWidth / 2, window.innerHeight * 0.6);
-      showToast("Your blessing has been sealed");
+      showToast(t("blessingPostedToast"));
     });
   }
 
@@ -710,39 +780,37 @@
       const url = `https://wa.me/${contact.waNumber}?text=${encodeURIComponent(text)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       closeModal("regretsModal");
-      showToast(`Opening WhatsApp to ${contact.name}`);
+      showToast(`${t("openingWaPrefix")}${contact.name}`);
     });
 
     // Host Share Studio
+    const studioLangEl = $("#studioLang");
     const prefixEl = $("#studioPrefix");
     const nameEl = $("#studioName");
+    studioLangEl?.addEventListener("change", updateStudioUrl);
     prefixEl?.addEventListener("change", updateStudioUrl);
     nameEl?.addEventListener("input", updateStudioUrl);
 
     $("#copyCustomUrlBtn")?.addEventListener("click", () => {
       const val = $("#studioGeneratedUrl")?.value;
-      if (val) copyText(val, "Personalized invite link copied");
+      if (val) copyText(val, t("linkCopiedToast"));
     });
 
     $("#shareWhatsAppStudioBtn")?.addEventListener("click", () => {
-      const preview = $("#studioPreview")?.textContent || "Honored Guest";
+      const preview = $("#studioPreview")?.textContent || t("defaultCardGuest");
       const url = $("#studioGeneratedUrl")?.value || window.location.href;
-      const msg =
-        `✨ Wedding Invitation ✨\n\n` +
-        `Dear ${preview},\n\n` +
-        `Mr. & Mrs. O. P. Rohana Dharmapriya together with Mr. & Mrs. G. P. A. G. Gunasekara cordially invite you to attend the marriage of\n\n` +
-        `Pramodya Pasiduni & Ashan Anjana\n\n` +
-        `📅 Thursday, 13 May 2027\n` +
-        `📍 Polhena Grand Resort & Banquet, Matara\n` +
-        `⏰ 9:30 a.m. – 4:00 p.m. (Poruwa Ceremony at 10:12 a.m.)\n\n` +
-        `Open your personalized invitation here:\n${url}`;
+      const targetLang = $("#studioLang")?.value || currentLang;
+      const pack = I18N[targetLang] || I18N.en;
+      const msg = pack.waInviteMessage(preview, url);
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
   }
 
   function updateStudioUrl() {
+    const targetLang = $("#studioLang")?.value || currentLang;
     const prefix = $("#studioPrefix")?.value ?? "";
-    const name = $("#studioName")?.value.trim() || "Kasun & Nimali Perera";
+    const defaultSample = targetLang === "si" ? "කසුන් සහ නිමාලි පෙරේරා" : "Kasun & Nimali Perera";
+    const name = $("#studioName")?.value.trim() || defaultSample;
     const full = prefix ? `${prefix} ${name}` : name;
 
     const preview = $("#studioPreview");
@@ -751,7 +819,8 @@
     const urlInput = $("#studioGeneratedUrl");
     if (urlInput) {
       const base = window.location.href.split("?")[0].split("#")[0];
-      urlInput.value = `${base}?guest=${encodeURIComponent(full)}`;
+      const langParam = targetLang === "si" ? "&lang=si" : "";
+      urlInput.value = `${base}?guest=${encodeURIComponent(full)}${langParam}`;
     }
   }
 
@@ -828,8 +897,7 @@
      ------------------------------------------------------------------- */
   function init() {
     initTheme();
-    initGuestPersonalization();
-    renderDynamicContent();
+    initLanguageSwitcher();
     initCalendarActions();
     initVenueCopy();
     initCountdown();
@@ -839,6 +907,15 @@
     initFoilCardTilt();
     initCursorHalo();
     initScrollEffects();
+
+    applyLanguage(currentLang, false);
+
+    $("#closePoruwaGuide")?.addEventListener("click", () => {
+      const guide = $("#poruwaGuide");
+      if (guide) guide.hidden = true;
+      const expandBtn = $(".tl-expand-btn");
+      if (expandBtn) expandBtn.textContent = t("explorePoruwa");
+    });
 
     $("#soundToggleBtn")?.addEventListener("click", toggleSound);
     $("#openSealBtn")?.addEventListener("click", openInvitation);

@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Sinhala:wght@300;400;500;600&family=Noto+Serif+Sinhala:wght@400;500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -38,8 +38,23 @@
     <!-- Subtle floating ambient marble SVG veins overlay -->
     <div class="marble-atmosphere" aria-hidden="true"></div>
 
-    <!-- Floating Quick Controls (Sound, Theme, Personalized Link Studio) -->
+    <!-- Floating Quick Controls (Language, Sound, Theme) -->
     <header class="floating-controls" aria-label="Invitation Controls">
+      <button
+        id="langToggleBtn"
+        class="icon-pill lang-pill"
+        type="button"
+        aria-label="Switch language to Sinhala"
+        title="Switch between English and Sinhala"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+        </svg>
+        <span id="langLabel" class="lang-label">සිංහල</span>
+      </button>
+
       <button
         id="soundToggleBtn"
         class="icon-pill"
@@ -55,7 +70,7 @@
           <line class="sound-mute-line" x1="22" y1="9" x2="16" y2="15" />
           <line class="sound-mute-line" x1="16" y1="9" x2="22" y2="15" />
         </svg>
-        <span class="pill-label">Sound</span>
+        <span class="pill-label" data-i18n="soundBtn">Sound</span>
       </button>
 
       <button
@@ -82,7 +97,7 @@
     <section id="envelopeGate" class="envelope-gate" aria-label="Interactive Wedding Envelope">
       <div class="envelope-stage">
         <div class="envelope-eyebrow">
-          <span>You are cordially invited</span>
+          <span data-i18n="envEyebrow">You are cordially invited</span>
         </div>
 
         <div id="envelopeCard" class="envelope-card" role="group" aria-label="Sealed wedding envelope">
@@ -129,15 +144,15 @@
           </div>
 
           <div class="envelope-inner">
-            <p class="envelope-small-cap">Thursday &bull; 13 May 2027</p>
+            <p class="envelope-small-cap" data-i18n="envDateCap">Thursday &bull; 13 May 2027</p>
             <h1 class="envelope-couple">
-              <span>Pramodya</span>
+              <span data-i18n="envBrideShort">Pramodya</span>
               <span class="envelope-amp">&amp;</span>
-              <span>Ashan</span>
+              <span data-i18n="envGroomShort">Ashan</span>
             </h1>
 
             <div class="envelope-recipient">
-              <span class="recipient-prefix">Exclusively prepared for</span>
+              <span class="recipient-prefix" data-i18n="envRecipientPrefix">Exclusively prepared for</span>
               <p id="envelopeGuestName" class="recipient-name">Honored Guest &amp; Family</p>
             </div>
 
@@ -152,12 +167,12 @@
               <span class="wax-disc" aria-hidden="true">
                 <span class="wax-emboss">P<span class="wax-amp">&amp;</span>A</span>
               </span>
-              <span class="wax-prompt">Tap seal to open</span>
+              <span class="wax-prompt" data-i18n="waxPrompt">Tap seal to open</span>
             </button>
           </div>
         </div>
 
-        <button id="skipEnvelopeBtn" class="subtle-text-btn" type="button">
+        <button id="skipEnvelopeBtn" class="subtle-text-btn" type="button" data-i18n="skipAnim">
           Skip animation
         </button>
       </div>
@@ -192,11 +207,11 @@
         <div class="chapter-nav-inner">
           <a href="#card" class="nav-monogram" aria-label="Back to invitation card">P &amp; A</a>
           <div class="nav-links">
-            <a href="#card">Invitation</a>
-            <a href="#countdown">Countdown</a>
-            <a href="#timeline">Day &amp; Poruwa</a>
-            <a href="#venue">Venue</a>
-            <a href="#rsvp">RSVP</a>
+            <a href="#card" data-i18n="navInvitation">Invitation</a>
+            <a href="#countdown" data-i18n="navCountdown">Countdown</a>
+            <a href="#timeline" data-i18n="navTimeline">Day &amp; Poruwa</a>
+            <a href="#venue" data-i18n="navVenue">Venue</a>
+            <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
           </div>
         </div>
       </nav>
@@ -206,7 +221,7 @@
            ===================================================== -->
       <section id="card" class="section hero-card-section">
         <div class="section-inner">
-          <p class="chapter-eyebrow reveal">The Marriage Invitation</p>
+          <p class="chapter-eyebrow reveal" data-i18n="cardEyebrow">The Marriage Invitation</p>
 
           <!-- 3D Tilt & Specular Foil Shimmer Keepsake Card -->
           <div class="foil-card-perspective reveal">
@@ -245,56 +260,56 @@
 
               <div class="card-content">
                 <div class="parents-block">
-                  <p class="parent-line">Mr. &amp; Mrs. O. P. Rohana Dharmapriya</p>
-                  <p class="together-line">together with</p>
-                  <p class="parent-line">Mr. &amp; Mrs. G. P. A. G. Gunasekara</p>
-                  <p class="invite-verb">cordially invite you to attend the marriage of their children</p>
+                  <p class="parent-line" data-i18n="parentBride">Mr. &amp; Mrs. O. P. Rohana Dharmapriya</p>
+                  <p class="together-line" data-i18n="togetherWith">together with</p>
+                  <p class="parent-line" data-i18n="parentGroom">Mr. &amp; Mrs. G. P. A. G. Gunasekara</p>
+                  <p class="invite-verb" data-i18n="inviteVerb">cordially invite you to attend the marriage of their children</p>
                 </div>
 
                 <div class="couple-lockup">
-                  <h2 class="couple-name">Pramodya Pasiduni</h2>
+                  <h2 class="couple-name" data-i18n="brideFull">Pramodya Pasiduni</h2>
                   <span class="couple-ampersand" aria-hidden="true">&amp;</span>
-                  <h2 class="couple-name">Ashan Anjana</h2>
+                  <h2 class="couple-name" data-i18n="groomFull">Ashan Anjana</h2>
                 </div>
 
                 <div class="guest-line-wrap" aria-live="polite">
-                  <span class="guest-label-static">Mr. / Mrs. / Miss. / Family</span>
+                  <span class="guest-label-static" data-i18n="guestLabelStatic">Mr. / Mrs. / Miss. / Family</span>
                   <span id="cardGuestName" class="guest-name-blank">Honored Guest</span>
                 </div>
 
                 <div class="date-lockup">
-                  <p class="weekday-line">On Thursday</p>
+                  <p class="weekday-line" data-i18n="weekdayLine">On Thursday</p>
                   <div class="date-pillars" aria-label="13 May 2027">
-                    <span class="date-part">13</span>
+                    <span class="date-part" data-i18n="dateDay">13</span>
                     <span class="date-divider" aria-hidden="true"></span>
-                    <span class="date-part">May</span>
+                    <span class="date-part" data-i18n="dateMonth">May</span>
                     <span class="date-divider" aria-hidden="true"></span>
-                    <span class="date-part">2027</span>
+                    <span class="date-part" data-i18n="dateYear">2027</span>
                   </div>
                 </div>
 
                 <div class="card-venue-block">
-                  <p class="venue-lead">at Polhena Grand Resort &amp; Banquet, Matara</p>
-                  <p class="time-lead">From 9.30 a.m to 4.00 p.m</p>
-                  <p class="poruwa-lead">(Poruwa ceremony at 10.12 a.m)</p>
+                  <p class="venue-lead" data-i18n="venueLead">at Polhena Grand Resort &amp; Banquet, Matara</p>
+                  <p class="time-lead" data-i18n="timeLead">From 9.30 a.m to 4.00 p.m</p>
+                  <p class="poruwa-lead" data-i18n="poruwaLead">(Poruwa ceremony at 10.12 a.m)</p>
                 </div>
 
                 <div class="card-rsvp-foot">
-                  <span>RSVP (REGRETS ONLY)</span>
+                  <span data-i18n="rsvpTag">RSVP (REGRETS ONLY)</span>
                   <span class="dot-sep" aria-hidden="true">&bull;</span>
-                  <span>Ashan : <a href="tel:+94702720521">0702720521</a></span>
+                  <span><span data-i18n="ashanShort">Ashan</span> : <a href="tel:+94702720521">0702720521</a></span>
                   <span class="slash-sep" aria-hidden="true">/</span>
-                  <span>Pramodya : <a href="tel:+94712433019">0712433019</a></span>
+                  <span><span data-i18n="pramodyaShort">Pramodya</span> : <a href="tel:+94712433019">0712433019</a></span>
                 </div>
               </div>
             </article>
           </div>
 
           <div class="hero-actions reveal">
-            <button id="replaySealBtn" class="btn-outline" type="button">
+            <button id="replaySealBtn" class="btn-outline" type="button" data-i18n="replaySeal">
               Replay Envelope Seal
             </button>
-            <button id="openCalendarBtn" class="btn-gold" type="button">
+            <button id="openCalendarBtn" class="btn-gold" type="button" data-i18n="saveIcs">
               Save the Date (.ics)
             </button>
             <a
@@ -303,11 +318,12 @@
               href="#"
               target="_blank"
               rel="noopener noreferrer"
+              data-i18n="googleCal"
             >
               Google Calendar
             </a>
           </div>
-          <p class="tilt-hint reveal">Move cursor across the card to catch the gold foil shimmer</p>
+          <p class="tilt-hint reveal" data-i18n="tiltHint">Move cursor across the card to catch the gold foil shimmer</p>
         </div>
       </section>
 
@@ -325,8 +341,8 @@
            ===================================================== -->
       <section id="countdown" class="section countdown-section">
         <div class="section-inner">
-          <p class="chapter-eyebrow reveal">Counting Every Golden Moment</p>
-          <h2 class="section-title reveal">Until the Auspicious Hour</h2>
+          <p class="chapter-eyebrow reveal" data-i18n="cdEyebrow">Counting Every Golden Moment</p>
+          <h2 class="section-title reveal" data-i18n="cdTitle">Until the Auspicious Hour</h2>
 
           <div class="target-toggle reveal" role="tablist" aria-label="Choose countdown target time">
             <button
@@ -335,6 +351,7 @@
               type="button"
               role="tab"
               aria-selected="true"
+              data-i18n="cdTargetPoruwa"
             >
               Poruwa Nakath &bull; 10:12 a.m.
             </button>
@@ -344,6 +361,7 @@
               type="button"
               role="tab"
               aria-selected="false"
+              data-i18n="cdTargetArrival"
             >
               Welcome &bull; 9:30 a.m.
             </button>
@@ -352,19 +370,19 @@
           <div class="countdown-grid reveal" aria-live="off">
             <div class="count-tile">
               <span id="cdDays" class="count-num">000</span>
-              <span class="count-unit">Days</span>
+              <span class="count-unit" data-i18n="cdDays">Days</span>
             </div>
             <div class="count-tile">
               <span id="cdHours" class="count-num">00</span>
-              <span class="count-unit">Hours</span>
+              <span class="count-unit" data-i18n="cdHours">Hours</span>
             </div>
             <div class="count-tile">
               <span id="cdMinutes" class="count-num">00</span>
-              <span class="count-unit">Minutes</span>
+              <span class="count-unit" data-i18n="cdMinutes">Minutes</span>
             </div>
             <div class="count-tile">
               <span id="cdSeconds" class="count-num">00</span>
-              <span class="count-unit">Seconds</span>
+              <span class="count-unit" data-i18n="cdSeconds">Seconds</span>
             </div>
           </div>
 
@@ -379,11 +397,12 @@
            ===================================================== -->
       <section id="timeline" class="section timeline-section">
         <div class="section-inner">
-          <p class="chapter-eyebrow reveal">Order of the Celebration</p>
-          <h2 class="section-title reveal">A Day Woven in Grace</h2>
+          <p class="chapter-eyebrow reveal" data-i18n="tlEyebrow">Order of the Celebration</p>
+          <h2 class="section-title reveal" data-i18n="tlTitle">A Day Woven in Grace</h2>
           <p class="section-subtitle reveal">
-            From morning arrival to coastal afternoon celebrations — centered around the sacred
-            <strong>Poruwa Ceremony at 10:12 a.m.</strong>
+            <span data-i18n="tlSubtitlePre">From morning arrival to coastal afternoon celebrations — centered around the sacred</span>
+            <strong data-i18n="tlSubtitleBold">Poruwa Ceremony at 10:12 a.m.</strong>
+            <span data-i18n="tlSubtitlePost"></span>
           </p>
 
           <!-- Delicate Poruwa Line-Art Emblem -->
@@ -431,15 +450,15 @@
           <div id="poruwaGuide" class="poruwa-guide reveal" hidden>
             <div class="poruwa-guide-header">
               <div>
-                <p class="chapter-eyebrow">Cultural Heritage</p>
-                <h3>About the Traditional Poruwa Ceremony</h3>
+                <p class="chapter-eyebrow" data-i18n="poruwaGuideEyebrow">Cultural Heritage</p>
+                <h3 data-i18n="poruwaGuideTitle">About the Traditional Poruwa Ceremony</h3>
               </div>
               <button id="closePoruwaGuide" class="icon-close" type="button" aria-label="Close Poruwa ceremony guide">
                 &times;
               </button>
             </div>
-            <p class="poruwa-intro">
-              Guided by an auspicious time (<em>Nakath</em> — 10:12 a.m.), the Poruwa ceremony is a
+            <p class="poruwa-intro" data-i18n="poruwaIntro">
+              Guided by an auspicious time (Nakath — 10:12 a.m.), the Poruwa ceremony is a
               cherished Sri Lankan tradition celebrating unity, gratitude to parents, and blessings
               for a harmonious life together.
             </p>
@@ -453,13 +472,13 @@
            ===================================================== -->
       <section id="venue" class="section venue-section">
         <div class="section-inner">
-          <p class="chapter-eyebrow reveal">The Destination</p>
-          <h2 class="section-title reveal">Polhena Grand Resort &amp; Banquet</h2>
-          <p class="section-subtitle reveal">Matara, Sri Lanka &bull; Coastal Southern Charm</p>
+          <p class="chapter-eyebrow reveal" data-i18n="venueEyebrow">The Destination</p>
+          <h2 class="section-title reveal" data-i18n="venueTitle">Polhena Grand Resort &amp; Banquet</h2>
+          <p class="section-subtitle reveal" data-i18n="venueSubtitle">Matara, Sri Lanka &bull; Coastal Southern Charm</p>
 
           <div class="venue-grid reveal">
             <div class="venue-visual-card">
-              <!-- Atmospheric editorial SVG illustration (upgraded automatically if generated raster loads) -->
+              <!-- Atmospheric editorial watercolor artwork -->
               <div class="venue-art-frame" id="venueArtFrame">
                 <img
                   src="assets/venue-illustration.jpg"
@@ -468,8 +487,8 @@
                   loading="lazy"
                 />
                 <div class="venue-art-caption">
-                  <span class="caption-main">POLHENA &bull; MATARA</span>
-                  <span class="caption-sub">Southern Coast &bull; Sri Lanka</span>
+                  <span class="caption-main" data-i18n="venueArtMain">POLHENA &bull; MATARA</span>
+                  <span class="caption-sub" data-i18n="venueArtSub">Southern Coast &bull; Sri Lanka</span>
                 </div>
               </div>
               <div class="venue-map-actions">
@@ -479,18 +498,19 @@
                   href="https://www.google.com/maps/search/?api=1&query=Polhena+Grand+Resort+%26+Banquet+Matara+Sri+Lanka"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="openMaps"
                 >
                   Open in Google Maps
                 </a>
-                <button id="copyAddressBtn" class="btn-outline" type="button">
+                <button id="copyAddressBtn" class="btn-outline" type="button" data-i18n="copyAddress">
                   Copy Address
                 </button>
               </div>
             </div>
 
             <div class="venue-details-card">
-              <h3 class="venue-detail-heading">Celebration Details</h3>
-              <p class="venue-detail-copy">
+              <h3 class="venue-detail-heading" data-i18n="venueDetailHeading">Celebration Details</h3>
+              <p class="venue-detail-copy" data-i18n="venueDetailCopy">
                 Nestled near the serene turquoise waters of Polhena Beach in Matara, the grand
                 banquet welcomes you for an unforgettable daytime wedding celebration filled with
                 warm coastal breeze, traditional hospitality, and joy.
@@ -499,8 +519,8 @@
               <dl class="venue-meta-list" id="venueMetaList"></dl>
 
               <div class="venue-tip-box">
-                <span class="tip-badge">Arrival Note</span>
-                <p>
+                <span class="tip-badge" data-i18n="arrivalBadge">Arrival Note</span>
+                <p id="arrivalNoteText" data-i18n-html="arrivalNoteHtml">
                   Guests are warmly invited to arrive by <strong>9:30 a.m.</strong> so everyone may
                   be comfortably seated before the auspicious Poruwa ceremony begins at
                   <strong>10:12 a.m.</strong>
@@ -516,25 +536,26 @@
            ===================================================== -->
       <section id="rsvp" class="section rsvp-section">
         <div class="section-inner">
-          <p class="chapter-eyebrow reveal">With Love &amp; Respect</p>
-          <h2 class="section-title reveal">RSVP (Regrets Only)</h2>
-          <p class="section-subtitle reveal">
+          <p class="chapter-eyebrow reveal" data-i18n="rsvpEyebrow">With Love &amp; Respect</p>
+          <h2 class="section-title reveal" data-i18n="rsvpTitle">RSVP (Regrets Only)</h2>
+          <p class="section-subtitle reveal" data-i18n="rsvpSubtitle">
             Your presence and blessings mean the world to us. Kindly contact us only if you are
             unable to attend our special day.
           </p>
 
           <div class="rsvp-cards-grid reveal">
             <article class="contact-card">
-              <span class="contact-role">Groom</span>
-              <h3 class="contact-name">Ashan Anjana</h3>
+              <span class="contact-role" data-i18n="roleGroom">Groom</span>
+              <h3 class="contact-name" data-i18n="groomFull">Ashan Anjana</h3>
               <p class="contact-phone">0702720521</p>
               <div class="contact-actions">
-                <a class="btn-gold btn-sm" href="tel:+94702720521">Call Ashan</a>
+                <a class="btn-gold btn-sm" href="tel:+94702720521" data-i18n="callAshan">Call Ashan</a>
                 <a
                   class="btn-outline btn-sm"
                   href="https://wa.me/94702720521?text=Dear%20Ashan%2C%20regarding%20your%20wedding%20on%2013%20May%202027..."
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="whatsapp"
                 >
                   WhatsApp
                 </a>
@@ -542,16 +563,17 @@
             </article>
 
             <article class="contact-card">
-              <span class="contact-role">Bride</span>
-              <h3 class="contact-name">Pramodya Pasiduni</h3>
+              <span class="contact-role" data-i18n="roleBride">Bride</span>
+              <h3 class="contact-name" data-i18n="brideFull">Pramodya Pasiduni</h3>
               <p class="contact-phone">0712433019</p>
               <div class="contact-actions">
-                <a class="btn-gold btn-sm" href="tel:+94712433019">Call Pramodya</a>
+                <a class="btn-gold btn-sm" href="tel:+94712433019" data-i18n="callPramodya">Call Pramodya</a>
                 <a
                   class="btn-outline btn-sm"
                   href="https://wa.me/94712433019?text=Dear%20Pramodya%2C%20regarding%20your%20wedding%20on%2013%20May%202027..."
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="whatsapp"
                 >
                   WhatsApp
                 </a>
@@ -560,7 +582,7 @@
           </div>
 
           <div class="regrets-cta-wrap reveal">
-            <button id="openRegretsModalBtn" class="btn-outline" type="button">
+            <button id="openRegretsModalBtn" class="btn-outline" type="button" data-i18n="sendRegretsCta">
               Send a Regrets Message via WhatsApp
             </button>
           </div>
@@ -568,9 +590,9 @@
           <!-- Digital Keepsake Blessings Wall -->
           <div class="blessings-section reveal">
             <div class="blessings-header">
-              <p class="chapter-eyebrow">Digital Guestbook</p>
-              <h3>Leave a Blessing for Pramodya &amp; Ashan</h3>
-              <p class="blessings-sub">
+              <p class="chapter-eyebrow" data-i18n="blessingsEyebrow">Digital Guestbook</p>
+              <h3 data-i18n="blessingsTitle">Leave a Blessing for Pramodya &amp; Ashan</h3>
+              <p class="blessings-sub" data-i18n="blessingsSub">
                 Pen a warm wish to be treasured alongside their wedding memories.
               </p>
             </div>
@@ -583,6 +605,7 @@
                   type="text"
                   maxlength="60"
                   placeholder="Your name or family"
+                  data-i18n-placeholder="blessingAuthorPlaceholder"
                   required
                 />
               </div>
@@ -593,10 +616,11 @@
                   rows="3"
                   maxlength="280"
                   placeholder="Wishing you a lifetime of love, laughter, and serenity..."
+                  data-i18n-placeholder="blessingMsgPlaceholder"
                   required
                 ></textarea>
               </div>
-              <button class="btn-gold" type="submit">Seal &amp; Post Blessing</button>
+              <button class="btn-gold" type="submit" data-i18n="blessingSubmit">Seal &amp; Post Blessing</button>
             </form>
 
             <div id="blessingsList" class="blessings-grid" aria-live="polite"></div>
@@ -609,16 +633,18 @@
            ===================================================== -->
       <footer class="site-footer">
         <div class="footer-monogram" aria-hidden="true">P &amp; A</div>
-        <p class="footer-names">Pramodya Pasiduni &amp; Ashan Anjana</p>
-        <p class="footer-meta">Thursday, 13 May 2027 &bull; Polhena Grand Resort &amp; Banquet, Matara</p>
+        <p class="footer-names">
+          <span data-i18n="brideFull">Pramodya Pasiduni</span> &amp; <span data-i18n="groomFull">Ashan Anjana</span>
+        </p>
+        <p class="footer-meta" data-i18n="footerMeta">Thursday, 13 May 2027 &bull; Polhena Grand Resort &amp; Banquet, Matara</p>
 
         <div class="footer-actions">
-          <button id="openShareStudioBtn" class="btn-outline btn-sm" type="button">
+          <button id="openShareStudioBtn" class="btn-outline btn-sm" type="button" data-i18n="createGuestLink">
             Create Personalized Guest Link
           </button>
         </div>
 
-        <p class="footer-footnote">
+        <p class="footer-footnote" data-i18n="footerFootnote">
           With the heartfelt blessings of the Dharmapriya &amp; Gunasekara families
         </p>
       </footer>
@@ -630,30 +656,31 @@
     <div id="regretsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regretsModalTitle" hidden>
       <div class="modal-card">
         <button class="modal-close" data-close-modal="regretsModal" type="button" aria-label="Close modal">&times;</button>
-        <p class="chapter-eyebrow">RSVP &bull; Regrets Only</p>
-        <h3 id="regretsModalTitle">Send a Polite Note</h3>
-        <p class="modal-sub">
+        <p class="chapter-eyebrow" data-i18n="regretsModalEyebrow">RSVP &bull; Regrets Only</p>
+        <h3 id="regretsModalTitle" data-i18n="regretsModalTitle">Send a Polite Note</h3>
+        <p class="modal-sub" data-i18n="regretsModalSub">
           Compose a quick note and send it directly via WhatsApp to Ashan or Pramodya.
         </p>
 
         <form id="regretsForm" class="modal-form">
-          <label for="regretGuestName">Your Name / Family</label>
-          <input id="regretGuestName" type="text" placeholder="e.g. Mr. & Mrs. Silva" required />
+          <label for="regretGuestName" data-i18n="regretGuestLabel">Your Name / Family</label>
+          <input id="regretGuestName" type="text" placeholder="e.g. Mr. & Mrs. Silva" data-i18n-placeholder="regretGuestPlaceholder" required />
 
-          <label for="regretRecipient">Send To</label>
+          <label for="regretRecipient" data-i18n="regretRecipientLabel">Send To</label>
           <select id="regretRecipient">
             <option value="ashan">Ashan (0702720521)</option>
             <option value="pramodya">Pramodya (0712433019)</option>
           </select>
 
-          <label for="regretNote">Short Message</label>
+          <label for="regretNote" data-i18n="regretNoteLabel">Short Message</label>
           <textarea
             id="regretNote"
             rows="3"
             placeholder="Sending our warmest wishes for your wedding on 13 May 2027. Sadly, we won't be able to attend in person."
+            data-i18n-placeholder="regretNotePlaceholder"
           ></textarea>
 
-          <button class="btn-gold btn-block" type="submit">Open in WhatsApp</button>
+          <button class="btn-gold btn-block" type="submit" data-i18n="openWhatsAppBtn">Open in WhatsApp</button>
         </form>
       </div>
     </div>
@@ -664,15 +691,21 @@
     <div id="shareStudioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareStudioTitle" hidden>
       <div class="modal-card">
         <button class="modal-close" data-close-modal="shareStudioModal" type="button" aria-label="Close modal">&times;</button>
-        <p class="chapter-eyebrow">Host Concierge Studio</p>
-        <h3 id="shareStudioTitle">Create a Personalized Invite</h3>
-        <p class="modal-sub">
+        <p class="chapter-eyebrow" data-i18n="studioEyebrow">Host Concierge Studio</p>
+        <h3 id="shareStudioTitle" data-i18n="studioTitle">Create a Personalized Invite</h3>
+        <p class="modal-sub" data-i18n="studioSub">
           Just like writing a guest&rsquo;s name on the printed card line — generate a custom URL
           that greets them personally on the wax-sealed envelope and invitation card.
         </p>
 
         <div class="modal-form">
-          <label for="studioPrefix">Honorific</label>
+          <label for="studioLang" data-i18n="studioLangLabel">Default Language for Guest</label>
+          <select id="studioLang">
+            <option value="en">English</option>
+            <option value="si">සිංහල (Sinhala)</option>
+          </select>
+
+          <label for="studioPrefix" data-i18n="studioPrefixLabel">Honorific</label>
           <select id="studioPrefix">
             <option value="Mr. &amp; Mrs.">Mr. &amp; Mrs.</option>
             <option value="Mr.">Mr.</option>
@@ -683,20 +716,20 @@
             <option value="">Custom (no prefix)</option>
           </select>
 
-          <label for="studioName">Guest Name</label>
-          <input id="studioName" type="text" placeholder="e.g. Kasun &amp; Nimali Perera" />
+          <label for="studioName" data-i18n="studioNameLabel">Guest Name</label>
+          <input id="studioName" type="text" placeholder="e.g. Kasun &amp; Nimali Perera" data-i18n-placeholder="studioNamePlaceholder" />
 
           <div class="preview-strip">
-            <span class="preview-label">Card preview</span>
+            <span class="preview-label" data-i18n="studioPreviewLabel">Card preview</span>
             <p id="studioPreview" class="preview-value">Mr. &amp; Mrs. Kasun &amp; Nimali Perera</p>
           </div>
 
           <div class="studio-link-box">
             <input id="studioGeneratedUrl" type="text" readonly aria-label="Generated personalized invitation URL" />
-            <button id="copyCustomUrlBtn" class="btn-gold btn-sm" type="button">Copy</button>
+            <button id="copyCustomUrlBtn" class="btn-gold btn-sm" type="button" data-i18n="copyBtn">Copy</button>
           </div>
 
-          <button id="shareWhatsAppStudioBtn" class="btn-outline btn-block" type="button">
+          <button id="shareWhatsAppStudioBtn" class="btn-outline btn-block" type="button" data-i18n="shareWaStudioBtn">
             Share Invitation via WhatsApp
           </button>
         </div>
@@ -707,6 +740,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

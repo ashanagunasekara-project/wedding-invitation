@@ -302,7 +302,7 @@
             Replay Envelope Seal
           </button>
           <button id="openCalendarBtn" class="btn-gold" type="button" data-i18n="saveIcs">
-            Save the Date (.ics)
+            Save the Date
           </button>
           <a id="googleCalLink" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer"
             data-i18n="googleCal">
@@ -429,24 +429,6 @@
           </div>
         </div>
 
-        <!-- Interactive Poruwa Heritage Drawer / Accordion -->
-        <div id="poruwaGuide" class="poruwa-guide reveal" hidden>
-          <div class="poruwa-guide-header">
-            <div>
-              <p class="chapter-eyebrow" data-i18n="poruwaGuideEyebrow">Cultural Heritage</p>
-              <h3 data-i18n="poruwaGuideTitle">About the Traditional Poruwa Ceremony</h3>
-            </div>
-            <button id="closePoruwaGuide" class="icon-close" type="button" aria-label="Close Poruwa ceremony guide">
-              &times;
-            </button>
-          </div>
-          <p class="poruwa-intro" data-i18n="poruwaIntro">
-            Guided by an auspicious time (Nakath — 10:12 a.m.), the Poruwa ceremony is a
-            cherished Sri Lankan tradition celebrating unity, gratitude to parents, and blessings
-            for a harmonious life together.
-          </p>
-          <div id="poruwaRitualsGrid" class="rituals-grid"></div>
-        </div>
       </div>
     </section>
 
@@ -547,40 +529,6 @@
             </div>
           </article>
         </div>
-
-        <div class="regrets-cta-wrap reveal">
-          <button id="openRegretsModalBtn" class="btn-outline" type="button" data-i18n="sendRegretsCta">
-            Send a Regrets Message via WhatsApp
-          </button>
-        </div>
-
-        <!-- Digital Keepsake Blessings Wall -->
-        <div class="blessings-section reveal">
-          <div class="blessings-header">
-            <p class="chapter-eyebrow" data-i18n="blessingsEyebrow">Digital Guestbook</p>
-            <h3 data-i18n="blessingsTitle">Leave a Blessing for Pramodya &amp; Ashan</h3>
-            <p class="blessings-sub" data-i18n="blessingsSub">
-              Pen a warm wish to be treasured alongside their wedding memories.
-            </p>
-          </div>
-
-          <form id="blessingForm" class="blessing-form">
-            <div class="form-row">
-              <label class="sr-only" for="blessingAuthor">Your Name</label>
-              <input id="blessingAuthor" type="text" maxlength="60" placeholder="Your name or family"
-                data-i18n-placeholder="blessingAuthorPlaceholder" required />
-            </div>
-            <div class="form-row">
-              <label class="sr-only" for="blessingMessage">Your Blessing</label>
-              <textarea id="blessingMessage" rows="3" maxlength="280"
-                placeholder="Wishing you a lifetime of love, laughter, and serenity..."
-                data-i18n-placeholder="blessingMsgPlaceholder" required></textarea>
-            </div>
-            <button class="btn-gold" type="submit" data-i18n="blessingSubmit">Seal &amp; Post Blessing</button>
-          </form>
-
-          <div id="blessingsList" class="blessings-grid" aria-live="polite"></div>
-        </div>
       </div>
     </section>
 
@@ -606,41 +554,6 @@
       </p>
     </footer>
   </main>
-
-  <!-- =====================================================
-         MODAL: REGRETS MESSAGE COMPOSER
-         ===================================================== -->
-  <div id="regretsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regretsModalTitle"
-    hidden>
-    <div class="modal-card">
-      <button class="modal-close" data-close-modal="regretsModal" type="button"
-        aria-label="Close modal">&times;</button>
-      <p class="chapter-eyebrow" data-i18n="regretsModalEyebrow">RSVP &bull; Regrets Only</p>
-      <h3 id="regretsModalTitle" data-i18n="regretsModalTitle">Send a Polite Note</h3>
-      <p class="modal-sub" data-i18n="regretsModalSub">
-        Compose a quick note and send it directly via WhatsApp to Ashan or Pramodya.
-      </p>
-
-      <form id="regretsForm" class="modal-form">
-        <label for="regretGuestName" data-i18n="regretGuestLabel">Your Name / Family</label>
-        <input id="regretGuestName" type="text" placeholder="e.g. Mr. & Mrs. Silva"
-          data-i18n-placeholder="regretGuestPlaceholder" required />
-
-        <label for="regretRecipient" data-i18n="regretRecipientLabel">Send To</label>
-        <select id="regretRecipient">
-          <option value="ashan">Ashan (0702720521)</option>
-          <option value="pramodya">Pramodya (0712433019)</option>
-        </select>
-
-        <label for="regretNote" data-i18n="regretNoteLabel">Short Message</label>
-        <textarea id="regretNote" rows="3"
-          placeholder="Sending our warmest wishes for your wedding on 13 May 2027. Sadly, we won't be able to attend in person."
-          data-i18n-placeholder="regretNotePlaceholder"></textarea>
-
-        <button class="btn-gold btn-block" type="submit" data-i18n="openWhatsAppBtn">Open in WhatsApp</button>
-      </form>
-    </div>
-  </div>
 
   <!-- =====================================================
          MODAL: PERSONALIZED GUEST LINK GENERATOR (FOR HOSTS)

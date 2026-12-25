@@ -13,7 +13,6 @@
   const STORAGE_KEYS = {
     theme: "pa_wedding_theme",
     lang: "pa_wedding_lang",
-    blessings: "pa_wedding_blessings_v1",
   };
 
   let currentLang = "en";
@@ -48,15 +47,9 @@
     const customGuest = getCustomGuestFromQuery();
     const envName = $("#envelopeGuestName");
     const cardName = $("#cardGuestName");
-    const regretInput = $("#regretGuestName");
-    const blessingAuthor = $("#blessingAuthor");
 
     if (envName) envName.textContent = customGuest || t("defaultGuestLabel");
     if (cardName) cardName.textContent = customGuest || t("defaultCardGuest");
-    if (customGuest) {
-      if (regretInput && !regretInput.value) regretInput.value = customGuest;
-      if (blessingAuthor && !blessingAuthor.value) blessingAuthor.value = customGuest;
-    }
   }
 
   /* -------------------------------------------------------------------
@@ -106,7 +99,6 @@
     initGuestPersonalization();
     renderDynamicContent();
     updateCountdown();
-    renderBlessings();
     updateStudioUrl();
 
     if (announce) {
@@ -481,14 +473,12 @@
   }
 
   /* -------------------------------------------------------------------
-     Render Timeline, Poruwa Rituals & Venue Metadata
+     Render Timeline & Venue Metadata
      ------------------------------------------------------------------- */
   function renderDynamicContent() {
     const events = (I18N[currentLang] && I18N[currentLang].events) || CFG.schedule.events;
-    const rituals = (I18N[currentLang] && I18N[currentLang].poruwaRituals) || CFG.poruwaRituals;
     const highlights =
       (I18N[currentLang] && I18N[currentLang].venueHighlights) || CFG.venue.highlights;
-    const guideOpen = $("#poruwaGuide") ? !$("#poruwaGuide").hidden : false;
 
     const tlList = $("#timelineList");
     if (tlList) {
@@ -516,42 +506,7 @@
         descEl.textContent = ev.description;
 
         item.append(top, titleEl, descEl);
-
-        if (ev.expandable) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tl-expand-btn";
-          btn.textContent = guideOpen ? t("hidePoruwa") : t("explorePoruwa");
-          btn.addEventListener("click", () => {
-            const guide = $("#poruwaGuide");
-            if (!guide) return;
-            const willOpen = guide.hidden;
-            guide.hidden = !willOpen;
-            btn.textContent = willOpen ? t("hidePoruwa") : t("explorePoruwa");
-            if (willOpen) {
-              guide.classList.add("is-visible");
-              guide.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-          });
-          item.appendChild(btn);
-        }
-
         tlList.appendChild(item);
-      });
-    }
-
-    const ritualsGrid = $("#poruwaRitualsGrid");
-    if (ritualsGrid) {
-      ritualsGrid.innerHTML = "";
-      rituals.forEach((r) => {
-        const card = document.createElement("div");
-        card.className = "ritual-card";
-        const h4 = document.createElement("h4");
-        h4.textContent = r.title;
-        const p = document.createElement("p");
-        p.textContent = r.note;
-        card.append(h4, p);
-        ritualsGrid.appendChild(card);
       });
     }
 
@@ -645,89 +600,7 @@
   }
 
   /* -------------------------------------------------------------------
-     Digital Keepsake Blessings Wall (localStorage persisted)
-     ------------------------------------------------------------------- */
-  function loadBlessings() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.blessings);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveBlessings(list) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.blessings, JSON.stringify(list));
-    } catch {
-      /* ignore quota errors */
-    }
-  }
-
-  function renderBlessings() {
-    const container = $("#blessingsList");
-    if (!container) return;
-    const items = loadBlessings();
-    container.innerHTML = "";
-
-    if (items.length === 0) {
-      const empty = document.createElement("p");
-      empty.style.gridColumn = "1 / -1";
-      empty.style.textAlign = "center";
-      empty.style.color = "var(--ink-muted)";
-      empty.style.fontFamily = "var(--font-serif)";
-      empty.style.fontStyle = "italic";
-      empty.style.fontSize = "1.1rem";
-      empty.textContent = t("blessingEmpty");
-      container.appendChild(empty);
-      return;
-    }
-
-    items.forEach((b) => {
-      const card = document.createElement("article");
-      card.className = "blessing-note";
-      const quote = document.createElement("p");
-      quote.className = "blessing-quote";
-      quote.textContent = `“${b.message}”`;
-      const meta = document.createElement("div");
-      meta.className = "blessing-meta";
-      const author = document.createElement("span");
-      author.textContent = b.author;
-      const date = document.createElement("span");
-      date.className = "blessing-date";
-      date.textContent = b.date;
-      meta.append(author, date);
-      card.append(quote, meta);
-      container.appendChild(card);
-    });
-  }
-
-  function initBlessings() {
-    renderBlessings();
-    $("#blessingForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const authorInput = $("#blessingAuthor");
-      const msgInput = $("#blessingMessage");
-      const author = authorInput?.value.trim();
-      const message = msgInput?.value.trim();
-      if (!author || !message) return;
-
-      const list = loadBlessings();
-      list.unshift({
-        author,
-        message,
-        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-      });
-      saveBlessings(list);
-      renderBlessings();
-      if (msgInput) msgInput.value = "";
-      triggerGoldBurst(window.innerWidth / 2, window.innerHeight * 0.6);
-      showToast(t("blessingPostedToast"));
-    });
-  }
-
-  /* -------------------------------------------------------------------
-     Modals: Regrets Composer & Host Share Studio
+     Modal: Host Share Studio
      ------------------------------------------------------------------- */
   function openModal(id) {
     const el = document.getElementById(id);
@@ -743,7 +616,6 @@
   }
 
   function initModals() {
-    $("#openRegretsModalBtn")?.addEventListener("click", () => openModal("regretsModal"));
     $("#openShareStudioBtn")?.addEventListener("click", () => {
       updateStudioUrl();
       openModal("shareStudioModal");
@@ -765,22 +637,6 @@
           m.hidden = true;
         });
       }
-    });
-
-    // Regrets Form -> WhatsApp
-    $("#regretsForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const guest = $("#regretGuestName")?.value.trim() || "A guest";
-      const recKey = $("#regretRecipient")?.value || "ashan";
-      const note =
-        $("#regretNote")?.value.trim() ||
-        "Sending our warmest wishes for your wedding on 13 May 2027. Sadly, we won't be able to attend in person.";
-      const contact = recKey === "pramodya" ? CFG.rsvp.contacts[1] : CFG.rsvp.contacts[0];
-      const text = `Dear ${contact.name},\n\nFrom: ${guest}\n\n${note}`;
-      const url = `https://wa.me/${contact.waNumber}?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      closeModal("regretsModal");
-      showToast(`${t("openingWaPrefix")}${contact.name}`);
     });
 
     // Host Share Studio
@@ -901,7 +757,6 @@
     initCalendarActions();
     initVenueCopy();
     initCountdown();
-    initBlessings();
     initModals();
     initGoldDust();
     initFoilCardTilt();
@@ -909,13 +764,6 @@
     initScrollEffects();
 
     applyLanguage(currentLang, false);
-
-    $("#closePoruwaGuide")?.addEventListener("click", () => {
-      const guide = $("#poruwaGuide");
-      if (guide) guide.hidden = true;
-      const expandBtn = $(".tl-expand-btn");
-      if (expandBtn) expandBtn.textContent = t("explorePoruwa");
-    });
 
     $("#soundToggleBtn")?.addEventListener("click", toggleSound);
     $("#openSealBtn")?.addEventListener("click", openInvitation);

@@ -54,10 +54,10 @@ window.WEDDING_I18N = {
     ashanShort: "Ashan",
     pramodyaShort: "Pramodya",
     replaySeal: "Replay Envelope Seal",
-    saveIcs: "Save the Date (.ics)",
+    saveIcs: "Save the Date",
     googleCal: "Google Calendar",
     tiltHint: "Move cursor across the card to catch the gold foil shimmer",
-    icsSavedToast: "Saved calendar file (.ics)",
+    icsSavedToast: "Saved calendar file",
 
     // Chapter II — Countdown
     cdEyebrow: "Counting Every Golden Moment",
@@ -278,10 +278,10 @@ window.WEDDING_I18N = {
     ashanShort: "අශාන්",
     pramodyaShort: "ප්‍රමෝද්‍යා",
     replaySeal: "ලියුම් කවරය නැවත බලන්න",
-    saveIcs: "දිනය සුරකින්න (.ics)",
+    saveIcs: "දිනය සුරකින්න",
     googleCal: "Google දින දර්ශනය",
     tiltHint: "රන්වන් දිලිසුම දැකීමට කාඩ්පත මතට මූසිකය ගෙන යන්න",
-    icsSavedToast: "දින දර්ශන ගොනුව (.ics) බාගත විය",
+    icsSavedToast: "දින දර්ශන ගොනුව බාගත විය",
 
     // Chapter II — Countdown
     cdEyebrow: "ඒ සුබ මොහොත එළඹෙන තුරු",

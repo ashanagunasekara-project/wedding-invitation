@@ -27,6 +27,11 @@ window.WEDDING_I18N = {
     waxPrompt: "Tap seal to open",
     skipAnim: "Skip animation",
 
+    // Royal Palace Intro
+    palaceWelcomeEyebrow: "Welcome to the Celebration of",
+    palaceWelcomeNames: "Pramodya & Ashan",
+    palaceWelcomeDate: "13 May 2027 • Matara",
+
     // Navigation
     navInvitation: "Invitation",
     navCountdown: "Countdown",
@@ -250,6 +255,11 @@ window.WEDDING_I18N = {
     defaultCardGuest: "ගෞරවනීය ආරාධිත අමුත්තා",
     waxPrompt: "විවෘත කිරීමට මුද්‍රාව ඔබන්න",
     skipAnim: "සෘජුවම විවෘත කරන්න",
+
+    // Royal Palace Intro
+    palaceWelcomeEyebrow: "මංගල උත්සවයට සාදරයෙන් පිළිගනිමු",
+    palaceWelcomeNames: "ප්‍රමෝද්‍යා සහ අශාන්",
+    palaceWelcomeDate: "2027 මැයි 13 • මාතර",
 
     // Navigation
     navInvitation: "ආරාධනාව",

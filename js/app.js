@@ -318,13 +318,34 @@
   }
 
   /* -------------------------------------------------------------------
-     Wax-Seal Envelope Gate
+     Wax-Seal Envelope Gate + 3D Royal Palace Doors Sequence
      ------------------------------------------------------------------- */
+  let palaceTimers = [];
+
+  function clearPalaceTimers() {
+    palaceTimers.forEach((id) => window.clearTimeout(id));
+    palaceTimers = [];
+  }
+
+  function revealFolio() {
+    const gate = $("#envelopeGate");
+    const folio = $("#invitationFolio");
+    if (!gate || !folio) return;
+    gate.classList.add("is-opening");
+    document.body.classList.remove("is-locked");
+    folio.setAttribute("aria-hidden", "false");
+    folio.classList.add("is-revealed");
+    revealVisibleElements();
+  }
+
   function openInvitation(originEvent) {
     const gate = $("#envelopeGate");
     const envCard = $("#envelopeCard");
+    const palace = $("#palaceIntro");
     const folio = $("#invitationFolio");
     if (!gate || !folio) return;
+
+    clearPalaceTimers();
 
     const btn = $("#openSealBtn");
     const rect = btn ? btn.getBoundingClientRect() : null;
@@ -334,22 +355,67 @@
     triggerGoldBurst(ox, oy);
     if (soundEnabled) playOpeningChord();
 
+    // Skip animation button or reduced motion jumps directly to the folio
+    const isSkipClick = originEvent?.currentTarget?.id === "skipEnvelopeBtn";
+    if (!palace || prefersReducedMotion || isSkipClick) {
+      envCard?.classList.add("is-unsealing");
+      palaceTimers.push(window.setTimeout(revealFolio, isSkipClick ? 120 : 320));
+      return;
+    }
+
     envCard?.classList.add("is-unsealing");
 
-    window.setTimeout(() => {
-      gate.classList.add("is-opening");
-      document.body.classList.remove("is-locked");
-      folio.setAttribute("aria-hidden", "false");
-      folio.classList.add("is-revealed");
-      revealVisibleElements();
-    }, 360);
+    // Step 1: Present the ornate closed Royal Palace Doors
+    palaceTimers.push(
+      window.setTimeout(() => {
+        gate.classList.add("is-opening");
+        palace.classList.remove("is-opening", "is-exiting");
+        palace.classList.add("is-active");
+        palace.setAttribute("aria-hidden", "false");
+      }, 340)
+    );
+
+    // Step 2: Swing open the 3D double doors & reveal golden welcome crest
+    palaceTimers.push(
+      window.setTimeout(() => {
+        palace.classList.add("is-opening");
+        if (soundEnabled) playOpeningChord();
+        triggerGoldBurst(window.innerWidth / 2, window.innerHeight * 0.48);
+      }, 760)
+    );
+
+    // Step 3: Reveal folio underneath & dissolve palace scene (~3.6s total)
+    palaceTimers.push(
+      window.setTimeout(() => {
+        folio.setAttribute("aria-hidden", "false");
+        folio.classList.add("is-revealed");
+        document.body.classList.remove("is-locked");
+        revealVisibleElements();
+        palace.classList.add("is-exiting");
+      }, 3300)
+    );
+
+    // Step 4: Clean up palace overlay after fade-out completes
+    palaceTimers.push(
+      window.setTimeout(() => {
+        palace.classList.remove("is-active", "is-opening", "is-exiting");
+        palace.setAttribute("aria-hidden", "true");
+      }, 4100)
+    );
   }
 
   function replayEnvelope() {
     const gate = $("#envelopeGate");
     const envCard = $("#envelopeCard");
+    const palace = $("#palaceIntro");
     const folio = $("#invitationFolio");
     if (!gate || !folio) return;
+
+    clearPalaceTimers();
+    if (palace) {
+      palace.classList.remove("is-active", "is-opening", "is-exiting");
+      palace.setAttribute("aria-hidden", "true");
+    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
     envCard?.classList.remove("is-unsealing");
